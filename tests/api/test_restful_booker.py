@@ -62,3 +62,8 @@ def test_update_booking(auth_session, base_url, timeout, created_booking):
     assert saved_booking["totalprice"] == booking_data["totalprice"]
     assert saved_booking["depositpaid"] == booking_data["depositpaid"]
     assert saved_booking["bookingdates"] == booking_data["bookingdates"]
+
+def test_auth_correct_credentials_broken(session, base_url, timeout, admin_credentials):
+    session.post(f"{base_url}/auth", json=admin_credentials, timeout=timeout)
+    assert 1 == 0 , f"This test is broken SADGE"
+
