@@ -62,3 +62,6 @@ def test_update_booking(auth_session, base_url, timeout, created_booking):
     assert saved_booking["totalprice"] == booking_data["totalprice"]
     assert saved_booking["depositpaid"] == booking_data["depositpaid"]
     assert saved_booking["bookingdates"] == booking_data["bookingdates"]
+
+def test_broken():
+    assert 1==0, ":_("
