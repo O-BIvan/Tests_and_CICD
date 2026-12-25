@@ -1,4 +1,6 @@
 import copy
+
+import allure
 import pytest
 from misc.helpers import get_booking_data
 
@@ -27,6 +29,9 @@ def test_get_booking(session, base_url, timeout):
                                                                      f"response: {response.json()["lastname"]}, "
                                                                      f"booking: {booking_data["lastname"]}")
 
+@allure.feature("Auth")
+@allure.severity(allure.severity_level.CRITICAL)
+@pytest.mark.smoke
 def test_auth_correct_credentials(session, base_url, timeout, admin_credentials):
     response = session.post(f"{base_url}/auth", json=admin_credentials, timeout=timeout)
     assert response.status_code == 200, f"Expected status code is 200, got: {response.status_code}"
