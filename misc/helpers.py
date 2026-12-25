@@ -1,6 +1,7 @@
 import datetime
 import string
 from random import choices,randint
+import allure
 
 
 def get_booking_data():
@@ -26,3 +27,20 @@ def get_checkin_checkout_dates():
         "checkin": date_checkin.strftime("%Y-%m-%d"),
         "checkout": date_checkout.strftime("%Y-%m-%d")
     }
+
+def allure_http_logger(func):
+    def wrapper(method, url, **kwargs):
+        response = func(method, url, **kwargs)
+        allure.attach(
+            f"{method} {url}",
+            name="request",
+            attachment_type=allure.attachment_type.TEXT
+        )
+
+        allure.attach(
+            response.text,
+            name=f"response {response.status_code}",
+            attachment_type=allure.attachment_type.JSON
+        )
+        return response
+    return wrapper
