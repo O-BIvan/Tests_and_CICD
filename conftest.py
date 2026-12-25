@@ -2,7 +2,7 @@ import os
 import pytest
 import requests
 
-from misc.helpers import get_booking_data
+from misc.helpers import get_booking_data, allure_http_logger
 
 @pytest.fixture(scope="session")
 def base_url():
@@ -33,12 +33,16 @@ def auth_token(admin_credentials, base_url, timeout):
 def session():
     s = requests.Session()
     s.headers.update({"Content-Type": "application/json", "Accept": "application/json"})
+    source = s.request
+    s.request = allure_http_logger(source)
     return s
 
 @pytest.fixture(scope="function")
 def auth_session(auth_token):
     s = requests.Session()
     s.headers.update({"Content-Type": "application/json", "Accept": "application/json", "Cookie": f"token={auth_token}"})
+    source = s.request
+    s.request = allure_http_logger(source)
     return s
 
 @pytest.fixture(scope="function")
